@@ -1,0 +1,177 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Tidal Post · Five charts</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#061924;color:#fff4da;font:clamp(14px,1.06vw,22px)/1.45 "Segoe UI",sans-serif;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 68% 48%,#164653,transparent 58%),repeating-radial-gradient(ellipse at -8% 105%,transparent 0 23px,#76c5b00a 24px 25px,transparent 26px 36px);z-index:-1}
+main{display:grid;grid-template-columns: min(31vw,53vh) min(53vw,83vh);align-items:center;gap:min(7vw,13vh);justify-content:center;height:100vh}
+h1,h2,p{margin:0}h1{font:italic 500 min(5.8vw,10vh) Georgia;letter-spacing:-.07em}h1 span{color:#fbbc76}h2{font:400 min(2.9vw,4.8vh) Georgia;letter-spacing:-.035em;margin: .25em 0}
+small,.tag{font:700 .73em "Segoe UI",sans-serif;letter-spacing:.19em;color:#92c8c1;text-transform:uppercase}
+section{display:flex;flex-direction:column;align-items:start;gap:2.8vh}#top{display:flex;align-items:center;gap:1em}#top svg{width:3em}
+p{color:#b3d0d4;max-width:32em}strong{color:#fff4da;font-weight:600}
+#board{position:relative;aspect-ratio:1;background:#0e485a;border-radius:4%;box-shadow:0 2.5vh 5vh #02121980,0 0 0 1px #6ba8a8,0 0 0 7px #092633,0 0 0 8px #457078;isolation:isolate}
+#map{width:100%;height:100%;display:block;border-radius:4%}
+.ship{position:absolute;width:16.667%;height:16.667%;top:0;left:0;transition:transform .19s cubic-bezier(.2,.75,.35,1.15);pointer-events:none}
+.ship svg{width:100%;animation:bob 3.6s ease-in-out infinite;filter:drop-shadow(0 5px 3px #002331a0)}
+@keyframes bob{50%{transform:translateY(-2%) rotate(2deg)}}@keyframes glow{50%{opacity:.4}}
+.beacon{animation:glow 2.4s infinite}.wake{animation:wake .48s forwards;transform-box:fill-box;transform-origin:center}@keyframes wake{to{transform:scale(1.65);opacity:0}}
+button{font-weight:600;font-family:inherit;font-size:.9em;color:#d8ebe5;border:1px solid #527481;background:#123543;border-radius:.7em;cursor:pointer;padding:.62em .95em;transition:background .15s,transform .15s}button:hover,button:focus-visible{background:#215562;color:white}button:focus-visible{outline:2px solid #ffca87;outline-offset:3px}button:active{transform:translateY(2px)}button:disabled{opacity:.48;cursor:default}
+#pad{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#pad button{width:min(4.7vw,7.2vh);aspect-ratio:1;padding:0;font-size:1.45em}#pad button:first-child{grid-column:2}#pad button:nth-child(2){grid-column:1}
+#stats,#tools,#helm{display:flex;align-items:center;gap:1em}#stats{gap:2em;border-block:1px solid #82bdbe40;padding:1.4vh 0;width:100%}#stats b{display:block;font:400 1.85em Georgia;font-variant-numeric:tabular-nums}
+#helm p{font-size:.9em}#helm{gap:1.4em}#tools{gap:.5em}#tip{min-height:3em}#hint{color:#ffd294}
+dialog{color:#fdf1d3;background:#0c2c38;border:1px solid #54848a;border-radius:1.4em;max-width:min(85vw,30em);padding:2em;box-shadow:0 30px 90px #001b}
+dialog::backdrop{background:#04121dbd;backdrop-filter:blur(5px)}dialog p{margin:.8em 0 1.6em}.gold{color:#152c32;background:#ffca85;border:none;font-weight:bold}dialog button{margin-right:.5em}#ports{display:grid;gap:.5em;grid-template-columns:repeat(6,1fr);margin:1.4em 0}#ports button{margin:0;padding:.7em .3em}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.wake{display:none}}
+#top{width:100%}section>div:first-child{width:100%}
+#daily{margin-left:auto;border-radius:2em;background:#173f48;color:#ffd18c;border-color:#8b805b;padding:.42em .9em}
+#daily:hover{background:#225967}#daily:before{content:'✧ ';font-size:1.1em}
+#helm p{min-height:4.4em}#pad{flex:none}
+#notice{max-width:18em}
+@media(max-width:740px) and (orientation:portrait){
+ body{overflow:auto}
+ main{height:auto;min-height:100svh;padding:14px 18px 20px;grid-template-columns:100%;gap:12px;align-content:center}
+ section{display:contents}section>div:first-child{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse}
+ #top{width:auto}#top svg,#top small:first-of-type{display:none}
+ h1{font-size:34px}h2{font-size:22px;display:inline;margin-left:10px}#tip{min-height:3em;margin-top:4px}
+ #stats{padding:5px 0;justify-content:space-between;gap:3px}#stats b{display:inline;margin-left:6px;font-size:18px}
+ #board{grid-row:4;width:min(100%,46svh);justify-self:center;margin:6px auto}
+ #helm{gap:14px}#pad button{width:clamp(44px,12vw,56px)}#tools{justify-content:space-between}#tools button{min-height:44px;padding:.4em .8em;flex:1}
+}
+@media(max-height:530px) and (orientation:landscape){body{overflow:auto}main{height:auto;min-height:100svh;padding:12px;grid-template-columns:45% 46%;gap:6%}section{gap:7px}#pad button{width:38px}#tools button{padding:6px}#stats{padding:2px 0}#board{width:min(100%,85vh)}}</style>
+<main><section><div><div id="top"><svg viewBox="0 0 50 24" fill="none" stroke="#99ccc2" stroke-width="1.7"><path d="M1 7q6-6 12 0t12 0t12 0t12 0M1 14q6-6 12 0t12 0t12 0t12 0M1 21q6-6 12 0t12 0t12 0t12 0"/></svg><small>Night mail</small><small style="margin-left:auto;color:#ffd18c">Five charts</small></div><h1>Tidal <span>Post</span></h1></div>
+<div><small id="leg"></small><h2 id="port"></h2><p id="tip"></p></div>
+<div id="stats"><div><small>Moves</small><b id="moves"></b></div><div><small>Par</small><b id="par"></b></div><div><small>Best</small><b id="best"></b></div></div>
+<div id="helm"><div id="pad"><button aria-label="North" data-d="0">↑</button><button aria-label="West" data-d="3">←</button><button aria-label="South" data-d="2">↓</button><button aria-label="East" data-d="1">→</button></div><p id="notice" role="status">Use <strong>arrow keys</strong> or WASD.<br>Islands stop a boat.</p></div>
+<div id="tools"><button id="undo" title="Z">Undo</button><button id="reset" title="R">Reset</button><button id="hint" title="H">Hint</button><button id="list">Charts</button></div></section>
+<div id="board" role="group" aria-label="Six by six archipelago"><svg id="map" viewBox="0 0 600 600"></svg></div></main>
+<dialog id="modal"></dialog>
+<script>
+const W=6,dirs=[-6,1,6,-1],arrows=['↑','→','↓','←']
+function step(l,p,d){
+ const a=p.map((v,i)=>{
+  let k=i===l.reverse?(d+2)%4:d,w=v+dirs[k]
+  return w<0||w>=36||Math.abs(w%6-v%6)>1||l.rocks.includes(w)?v:w
+ })
+ // Resolve contacts, including a chain blocked by an anchored vessel.
+ for(let t=0;t<p.length;t++)for(let i=0;i<p.length;i++)for(let j=0;j<i;j++){
+  if(a[i]===a[j]||(a[i]===p[j]&&a[j]===p[i])){a[i]=p[i];a[j]=p[j]}
+ }
+ return a
+}
+function solve(l,start){
+ const target=l.goal.join(),q=[[start,'']],seen=new Set([start.join()])
+ for(let j=0;j<q.length;j++){
+  const [p,s]=q[j]
+  if(p.join()===target)return s
+  for(let d=0;d<4;d++){
+   const a=step(l,p,d),id=a.join()
+   if(!seen.has(id)){seen.add(id);q.push([a,s+d])}
+  }
+ }
+ return null
+}
+
+const levels=[{"rocks":[0,1,5,6,9,11,17,18,24,28,29,30,34,35],"start":[25,27],"goal":[13,15],"reverse":-1},{"rocks":[0,20,35,12,3,13,2],"start":[1,22],"goal":[6,16],"reverse":-1},{"rocks":[33,0,15,25,24,10,27],"start":[13,11],"goal":[21,9],"reverse":1},{"rocks":[6,33,30,13,19,15,17,35,29],"start":[21,10,12],"goal":[9,3,18],"reverse":-1},{"rocks":[18,24,15,21,14,8,2],"start":[23,27,17],"goal":[34,33,16],"reverse":2}];
+const campaignPar=levels.map(x=>solve(x,x.start).length);
+const $=id=>document.getElementById(id),board=$('board'),map=$('map'),modal=$('modal')
+const ports=['First light','Twin pines','Turn of tide','Third watch','Cape copper']
+const colors=['#ffc16c','#6af1d1','#fc90ab']
+const marks=['<circle r="8"/>','<path d="M0 -11L10 0 0 11 -10 0Z"/>','<path d="M0 -10L11 8H-11Z"/>']
+let n=0,l,p,history80=[],ships=[],records=[],par=0
+try{const saved=JSON.parse(localStorage.getItem('tidal-five-v1'));if(Array.isArray(saved))records=saved.map(x=>Number.isInteger(x)&&x>0?x:null)}catch{}
+function point(v){return [v%6*100+50,Math.floor(v/6)*100+50]}
+function tree(x,y,r){
+ return `<g transform="translate(${x} ${y}) scale(${r})"><path d="M-3 4V-18H3V4" fill="#664736"/><path d="M0 -42L-12 -22H-7L-17 -6H17L7 -22H12Z" fill="#123c38"/><path d="M0 -42L-12 -22H-7L-17 -6L0 -11Z" fill="#3c8160"/><path d="M0 -42L-6 -31L0 -33Z" fill="#aec879"/></g>`
+}
+function island(i){
+ const [x,y]=point(i),q=(i*79+n*13)%11
+ const path='M-40 2L-32 -22 -18 -31 12 -30 32 -20 41 2 33 22 14 32 -15 32 -35 21Z'
+ return `<g transform="translate(${x} ${y})"><ellipse cy="10" rx="47" ry="37" fill="#1f8791" opacity=".5"/><path d="${path}" transform="translate(0 7)" fill="#082f38" stroke="#69aeaa" stroke-width="2"/><path d="${path}" fill="#b99c68"/><path d="${path}" transform="translate(0 -4) scale(.96)" fill="url(#moss)"/><path d="M-26 17l5 -7 9 1 3 7 -11 3Z M16 10l5 -7 8 4 -1 7Z" fill="#5e7260"/>${tree(-15,-4,.63+q*.03)}${tree(9,0,.95+q*.025)}${q>4?tree(-4,14,.71):'<path d="M-6 7l6 -9 7 9v12H-6Z" fill="#eddaaa"/><path d="M-10 8L0 -5 10 8" stroke="#9e4e3c" stroke-width="5" fill="none"/><path d="M-2 11h4v7h-4Z" fill="#874e35"/>'}</g>`
+}
+function chart(){
+ let s=`<defs><linearGradient id="ocean" x2=".35" y2="1"><stop stop-color="#216578"/><stop offset=".6" stop-color="#0d485f"/><stop offset="1" stop-color="#0b374f"/></linearGradient><linearGradient id="moss" x2=".4" y2="1"><stop stop-color="#b4c978"/><stop offset="1" stop-color="#719456"/></linearGradient><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M0 100V0H100" stroke="#b9f5e6" stroke-opacity=".24" stroke-dasharray="4 5" fill="none" stroke-width="2"/><circle cx="50" cy="50" r="2.5" fill="#b5e2db" opacity=".45"/></pattern></defs><rect width="600" height="600" fill="url(#ocean)"/>`
+ for(let i=0;i<125;i++){
+  let x=i*173%608,y=(i*i*37+31*i+9)%597
+  s+=`<path d="M${x} ${y}q5 -4 10 0t10 0" stroke="#83dcd8" stroke-width="1.5" fill="none" opacity=".${1+i%2}"/>`
+ }
+ s+='<rect width="600" height="600" fill="url(#grid)"/>'
+ for(const v of l.rocks)s+=island(v)
+ l.goal.forEach((v,i)=>{
+  const [x,y]=point(v)
+  s+=`<g transform="translate(${x} ${y})" fill="${colors[i]}"><circle r="39" fill-opacity=".14" class="beacon"/><circle r="31" fill="#092f3f" stroke="${colors[i]}" stroke-width="3" stroke-dasharray="7 5"/>${marks[i]}<circle id="ring${i}" r="43" fill="none" stroke="${colors[i]}" stroke-width="3" opacity="0"/></g>`
+ })
+ map.innerHTML=s
+ board.querySelectorAll('.ship').forEach(b=>b.remove())
+ ships=p.map((v,i)=>{
+  const b=document.createElement('div');b.className='ship'
+  b.innerHTML=`<svg viewBox="0 0 100 100"><defs><pattern id="stripe${i}" patternUnits="userSpaceOnUse" width="12" height="12" patternTransform="rotate(35)"><rect width="12" height="12" fill="${colors[i]}"/><rect width="4" height="12" fill="#622d49"/></pattern></defs><ellipse cx="50" cy="76" rx="35" ry="7" fill="#9ee5df" opacity=".44"/><path d="M48 14V66" stroke="#372f32" stroke-width="4"/><path d="M49 14l21 6 -21 6Z" fill="${colors[i]}"/><path d="M43 18L14 58H43Z" fill="#fff5d4"/><path d="M53 26L84 58H53Z" fill="${l.reverse===i?'url(#stripe'+i+')':colors[i]}"/><path d="M12 62H88L75 77H26Z" fill="#162733"/><path d="M14 63H86L81 69H20Z" fill="${colors[i]}"/><g transform="translate(49 67) scale(.75)" fill="${colors[i]}"><circle r="15" fill="#102c39"/>${marks[i]}</g></svg>`
+  board.append(b);return b
+ })
+}
+function paint(){
+ p.forEach((v,i)=>{
+  ships[i].style.transform='translate('+v%6*100+'%,'+Math.floor(v/6)*100+'%)'
+  $('ring'+i).setAttribute('opacity',v===l.goal[i]?1:0)
+ })
+ $('moves').textContent=history80.length;$('par').textContent=par;$('best').textContent=(records[n])||'–'
+ $('undo').disabled=$('reset').disabled=!history80.length
+}
+function notice(s){$('notice').textContent=s}
+function load(i){
+ n=i;l=levels[n];p=l.start.slice();history80=[];par=solve(l,p).length
+ $('leg').textContent='Chart '+String(n+1).padStart(2,'0')+' / 5'
+ $('port').textContent=ports[n]
+ $('tip').innerHTML=l.reverse<0?'One tide moves every boat. Reach all matching rings <strong>at the same time.</strong>':'Match every boat to its ring. The <strong>striped sail</strong> moves against the tide.'
+ notice('Use the arrows or WASD. Islands stop a boat.')
+ chart();paint()
+}
+function finish(){
+ const count=history80.length
+ records[n]=Math.min(records[n]||Infinity,count)
+ try{localStorage.setItem('tidal-five-v1',JSON.stringify(records))}catch{}
+ paint()
+ const perfect=levels.filter((l,i)=>records[i]&&records[i]===campaignPar[i]).length
+ modal.innerHTML='<small>Mail delivered · '+(n+1)+' / 5</small><h2>'+(n===4?'Daybreak':count===par?'Perfect crossing':'Safe in port')+'</h2><p>'+count+' moves · Par '+par+'<br>'+perfect+' perfect crossings out of 5.</p><button class="gold" id="next">'+(n===4?'View charts':'Next chart →')+'</button><button id="again">Replay</button>'
+ $('next').onclick=()=>{modal.close();if(n===4)charts();else load(n+1)}
+ $('again').onclick=()=>{modal.close();load(n)}
+ modal.showModal()
+}
+function sail(d){
+ if(modal.open)return
+ const q=step(l,p,d)
+ if(q.join()===p.join()){notice('Blocked. Try another direction.');return}
+ p.forEach((v,i)=>{
+  if(q[i]===v)return
+  let [x,y]=point(v)
+  const e=document.createElementNS('http://www.w3.org/2000/svg','ellipse')
+  for(const [k,val] of Object.entries({cx:x,cy:y,rx:20,ry:9,fill:'none',stroke:'#baf6f3',class:'wake'}))e.setAttribute(k,val)
+  map.append(e);setTimeout(()=>e.remove(),520)
+ })
+ history80.push(p);p=q;paint()
+ const num=p.filter((v,i)=>v===l.goal[i]).length
+ notice(num+' of '+p.length+' boats in port. '+(num?'Docked boats still move.':'Z to undo. H for a hint.'))
+ if(num===p.length)finish()
+}
+function charts(){
+ modal.innerHTML='<small>Night mail · Route book</small><h2>Choose a chart</h2><p>★ At par &nbsp; ✓ Delivered</p><div id="ports"></div><button id="close">Back</button>'
+ levels.forEach((level,i)=>{
+  const b=document.createElement('button')
+  b.textContent=(i+1)+(records[i]?(records[i]===campaignPar[i]?' ★':' ✓'):'')
+  b.title=ports[i];b.onclick=()=>{modal.close();load(i)};$('ports').append(b)
+ })
+ $('close').onclick=()=>modal.close();modal.showModal()
+}
+
+$('list').onclick=charts
+$('reset').onclick=()=>load(n)
+$('undo').onclick=()=>{if(history80.length){p=history80.pop();paint();notice('Last tide undone.')}}
+$('hint').onclick=()=>{const path=solve(l,p);notice(path?'Try '+arrows[+path[0]]+' now. Shortest route from here is '+path.length+(path.length===1?' move.':' moves.'):'Undo a move or reset this chart.')}
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>sail(+b.dataset.d))
+document.addEventListener('keydown',e=>{
+ if(modal.open||e.ctrlKey||e.altKey||e.metaKey)return
+ const k=e.key.toLowerCase(),d=['arrowup','arrowright','arrowdown','arrowleft','w','d','s','a'].indexOf(k)
+ if(d>=0){e.preventDefault();if(!e.repeat)sail(d%4)}
+ else if(['z','r','h'].includes(k))$({z:'undo',r:'reset',h:'hint'}[k]).click()
+})
+modal.addEventListener('cancel',e=>{if($('next'))e.preventDefault()})
+load(0)
+
+</script></html>
