@@ -1,0 +1,210 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tidal Post · Lockkeeper</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#061924;color:#fff4da;font:clamp(14px,1.06vw,22px)/1.45 "Segoe UI",sans-serif;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 68% 48%,#164653,transparent 58%),repeating-radial-gradient(ellipse at -8% 105%,transparent 0 23px,#76c5b00a 24px 25px,transparent 26px 36px);z-index:-1}
+main{display:grid;grid-template-columns: min(31vw,53vh) min(53vw,83vh);align-items:center;gap:min(7vw,13vh);justify-content:center;height:100vh}
+h1,h2,p{margin:0}h1{font:italic 500 min(5.8vw,10vh) Georgia;letter-spacing:-.07em}h1 span{color:#fbbc76}h2{font:400 min(2.9vw,4.8vh) Georgia;letter-spacing:-.035em;margin: .25em 0}
+small,.tag{font:700 .73em "Segoe UI",sans-serif;letter-spacing:.19em;color:#92c8c1;text-transform:uppercase}
+section{display:flex;flex-direction:column;align-items:start;gap:2.8vh}#top{display:flex;align-items:center;gap:1em}#top svg{width:3em}
+p{color:#b3d0d4;max-width:32em}strong{color:#fff4da;font-weight:600}
+#board{position:relative;aspect-ratio:1;background:#0e485a;border-radius:4%;box-shadow:0 2.5vh 5vh #02121980,0 0 0 1px #6ba8a8,0 0 0 7px #092633,0 0 0 8px #457078;isolation:isolate}
+#map{width:100%;height:100%;display:block;border-radius:4%}
+.ship{position:absolute;width:16.667%;height:16.667%;top:0;left:0;transition:transform .19s cubic-bezier(.2,.75,.35,1.15);pointer-events:none}
+.ship svg{width:100%;animation:bob 3.6s ease-in-out infinite;filter:drop-shadow(0 5px 3px #002331a0)}
+@keyframes bob{50%{transform:translateY(-2%) rotate(2deg)}}@keyframes glow{50%{opacity:.4}}
+.beacon{animation:glow 2.4s infinite}.wake{animation:wake .48s forwards;transform-box:fill-box;transform-origin:center}@keyframes wake{to{transform:scale(1.65);opacity:0}}
+button{font-weight:600;font-family:inherit;font-size:.9em;color:#d8ebe5;border:1px solid #527481;background:#123543;border-radius:.7em;cursor:pointer;padding:.62em .95em;transition:background .15s,transform .15s}button:hover,button:focus-visible{background:#215562;color:white}button:focus-visible{outline:2px solid #ffca87;outline-offset:3px}button:active{transform:translateY(2px)}button:disabled{opacity:.48;cursor:default}
+#pad{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#pad button{width:min(4.7vw,7.2vh);aspect-ratio:1;padding:0;font-size:1.45em}#pad button:first-child{grid-column:2}#pad button:nth-child(2){grid-column:1}
+#stats,#tools,#helm{display:flex;align-items:center;gap:1em}#stats{gap:2em;border-block:1px solid #82bdbe40;padding:1.4vh 0;width:100%}#stats b{display:block;font:400 1.85em Georgia;font-variant-numeric:tabular-nums}
+#helm p{font-size:.9em}#helm{gap:1.4em}#tools{gap:.5em}#tip{min-height:3em}#hint{color:#ffd294}
+dialog{color:#fdf1d3;background:#0c2c38;border:1px solid #54848a;border-radius:1.4em;max-width:min(85vw,30em);padding:2em;box-shadow:0 30px 90px #001b}
+dialog::backdrop{background:#04121dbd;backdrop-filter:blur(5px)}dialog p{margin:.8em 0 1.6em}.gold{color:#152c32;background:#ffca85;border:none;font-weight:bold}dialog button{margin-right:.5em}#ports{display:grid;gap:.5em;grid-template-columns:repeat(6,1fr);margin:1.4em 0}#ports button{margin:0;padding:.7em .3em}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.wake{display:none}}
+#top{width:100%}section>div:first-child{width:100%}
+#daily{margin-left:auto;border-radius:2em;background:#173f48;color:#ffd18c;border-color:#8b805b;padding:.42em .9em}
+#daily:hover{background:#225967}#daily:before{content:'✧ ';font-size:1.1em}
+#helm p{min-height:4.4em}#pad{flex:none}
+#notice{max-width:18em}
+#badge{margin-left:auto;color:#ffc16c}#board{touch-action:none}#ports{grid-template-columns:repeat(3,1fr)}button{min-height:44px}
+#bar{transition:transform .55s cubic-bezier(.2,.7,.2,1)}#gate.on #bar{transform:translateY(-36px) scaleY(.12)}#gate.on .red{fill:#9affca}#gate.on .rails{opacity:.3}
+.foam{animation:drift 4s ease-in-out infinite alternate;pointer-events:none}@keyframes drift{to{transform:translate(6px,-3px);opacity:.4}}
+.ship svg{transform-origin:center 75%}.ship:nth-last-child(2) svg{animation-delay:-1.8s}
+@media(max-width:820px),(max-height:620px){
+body{overflow:auto;font-size:14px}main{width:min(100%,490px);margin:auto;display:flex;flex-direction:column;gap:6px;height:auto;min-height:100svh;padding:8px 14px 8px}section{display:contents}section>div{width:100%}section>div:first-child{display:flex;align-items:center;flex-direction:row-reverse;gap:15px}#top{width:auto;flex:1}#top svg,#leg{display:none}small{letter-spacing:.1em}h1{font-size:25px;white-space:nowrap}h2{font-size:20px;margin:0}#tip{min-height:2.9em;font-size:13px}#helm p{font-size:12px;min-height:0}
+#board{order:2;width:min(96%,max(245px,calc(100svh - 333px)));margin:6px 0}#stats{order:3;justify-content:space-around;gap:0;padding:4px 0}#stats b{display:inline;font-size:17px;margin-left:6px}#helm{order:4;gap:12px}#pad button{width:44px}#tools{order:5;gap:5px}#tools button{flex:1;padding:4px}dialog{padding:1.35em}#notice{line-height:1.32}
+}
+@media(max-height:620px) and (min-width:540px) and (orientation:landscape){main{display:grid;width:100%;height:auto;grid-template-columns:minmax(260px,48%) 1fr;gap:12px;padding:5px 9px}section{display:flex;gap:5px}#board{width:min(100%,calc(100svh - 32px));justify-self:center}h1{font-size:21px}h2{font-size:17px}#tip{line-height:1.3;min-height:2.6em}#stats{padding:2px}#helm{gap:6px}#notice{font-size:12px}#top{gap:.25em}#tools{width:100%}}
+@media(max-width:539px) and (max-height:620px){main{gap:4px;padding:5px 10px}#board{margin:1px 0;width:min(96%,max(210px,calc(100svh - 302px)))}#top{gap:.25em}h1{font-size:22px}#tip{line-height:1.32;min-height:2.65em}}
+@media(min-width:821px) and (min-height:621px){#tools{width:100%;gap:5px}#tools button{flex:1;padding:.55em .25em}}
+button{touch-action:manipulation}
+</style>
+<main><section><div><div id="top"><svg viewBox="0 0 50 24" fill="none" stroke="#99ccc2" stroke-width="1.7"><path d="M1 7q6-6 12 0t12 0t12 0t12 0M1 14q6-6 12 0t12 0t12 0t12 0M1 21q6-6 12 0t12 0t12 0t12 0"/></svg><small>Lockkeeper</small><small id="badge"></small></div><h1>Tidal <span>Post</span></h1></div>
+<div><small id="leg"></small><h2 id="port"></h2><p id="tip"></p></div>
+<div id="stats"><div><small>Moves</small><b id="moves"></b></div><div><small>Par</small><b id="par"></b></div><div><small>Best</small><b id="best"></b></div></div>
+<div id="helm"><div id="pad"><button aria-label="North" data-d="0">↑</button><button aria-label="West" data-d="3">←</button><button aria-label="South" data-d="2">↓</button><button aria-label="East" data-d="1">→</button></div><p id="notice" role="status">Use <strong>arrow keys</strong> or WASD.<br>Islands stop a boat.</p></div>
+<div id="tools"><button id="undo" title="Z">Undo</button><button id="reset" title="R">Reset</button><button id="hint" title="H">Hint</button><button id="list">Charts</button></div></section>
+<div id="board" role="group" aria-label="Six by six archipelago"><svg id="map" viewBox="0 0 600 600"></svg></div></main>
+<dialog id="modal"></dialog>
+<script>
+const W=6,dirs=[-6,1,6,-1],arrows=['↑','→','↓','←']
+function step(l,p,d){
+ const a=p.slice(0,-1).map((v,i)=>{
+  let k=i===l.reverse?(d+2)%4:d,w=v+dirs[k]
+  return w<0||w>=36||Math.abs(w%6-v%6)>1||(!p.at(-1)&&w===l.gate)||l.rocks.includes(w)?v:w
+ })
+ // Resolve contacts, including a chain blocked by an anchored vessel.
+ for(let t=0;t<a.length;t++)for(let i=0;i<a.length;i++)for(let j=0;j<i;j++){
+  if(a[i]===a[j]||(a[i]===p[j]&&a[j]===p[i])){a[i]=p[i];a[j]=p[j]}
+ }
+ return [...a,Number(p.at(-1)||a[l.reverse]===l.key)]
+}
+function solve(l,start){
+ const target=[...l.goal,1].join(),q=[[start,'']],seen=new Set([start.join()])
+ for(let j=0;j<q.length;j++){
+  const [p,s]=q[j]
+  if(p.join()===target)return s
+  for(let d=0;d<4;d++){
+   const a=step(l,p,d),id=a.join()
+   if(!seen.has(id)){seen.add(id);q.push([a,s+d])}
+  }
+ }
+ return null
+}
+
+const levels=[{"rocks":[2,8,20,26,32,6,0,5,11,29,35,30,31],"gate":14,"key":18,"start":[12,19,0],"goal":[15,25],"reverse":1},{"rocks":[3,9,21,27,33,0,1,5,11,34,35,24,30,22,8],"gate":15,"key":19,"start":[13,12,0],"goal":[29,18],"reverse":1},{"rocks":[12,13,14,16,17,0,5,6,32,27,30,35,11,23,26],"gate":15,"key":22,"start":[7,9,31,0],"goal":[21,28,19],"reverse":2}]
+const campaignPar=[6,13,15]
+const $=id=>document.getElementById(id),board=$('board'),map=$('map'),modal=$('modal')
+const ports=['The first lock','South beacon','Twin passage']
+const colors=['#ffc16c','#6af1d1','#fc90ab']
+const marks=['<circle r="8"/>','<path d="M0 -11L10 0 0 11 -10 0Z"/>','<path d="M0 -10L11 8H-11Z"/>']
+let n=0,l,p,history80=[],ships=[],records=[],par=0
+try{const saved=JSON.parse(localStorage.getItem('lockkeeper-360'));if(Array.isArray(saved))records=saved.map(x=>Number.isInteger(x)&&x>0?x:null)}catch{}
+function point(v){return [v%6*100+50,Math.floor(v/6)*100+50]}
+function tree(x,y,r){
+ return `<g transform="translate(${x} ${y}) scale(${r})"><path d="M-3 4V-18H3V4" fill="#664736"/><path d="M0 -42L-12 -22H-7L-17 -6H17L7 -22H12Z" fill="#123c38"/><path d="M0 -42L-12 -22H-7L-17 -6L0 -11Z" fill="#3c8160"/><path d="M0 -42L-6 -31L0 -33Z" fill="#aec879"/></g>`
+}
+function island(i){
+ const [x,y]=point(i),q=(i*79+n*13)%11
+ const path='M-40 2L-32 -22 -18 -31 12 -30 32 -20 41 2 33 22 14 32 -15 32 -35 21Z'
+ return `<g transform="translate(${x} ${y})"><ellipse cy="10" rx="47" ry="37" fill="#1f8791" opacity=".5"/><path d="${path}" transform="translate(0 7)" fill="#082f38" stroke="#69aeaa" stroke-width="2"/><path d="${path}" fill="#b99c68"/><path d="${path}" transform="translate(0 -4) scale(.96)" fill="url(#moss)"/><path d="M-26 17l5 -7 9 1 3 7 -11 3Z M16 10l5 -7 8 4 -1 7Z" fill="#5e7260"/>${tree(-15,-4,.63+q*.03)}${tree(9,0,.95+q*.025)}${q>4?tree(-4,14,.71):'<path d="M-6 7l6 -9 7 9v12H-6Z" fill="#eddaaa"/><path d="M-10 8L0 -5 10 8" stroke="#9e4e3c" stroke-width="5" fill="none"/><path d="M-2 11h4v7h-4Z" fill="#874e35"/>'}</g>`
+}
+function chart(){
+ let s=`<defs><linearGradient id="ocean" x2=".35" y2="1"><stop stop-color="#216578"/><stop offset=".6" stop-color="#0d485f"/><stop offset="1" stop-color="#0b374f"/></linearGradient><linearGradient id="moss" x2=".4" y2="1"><stop stop-color="#b4c978"/><stop offset="1" stop-color="#719456"/></linearGradient><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M0 100V0H100" stroke="#b9f5e6" stroke-opacity=".24" stroke-dasharray="4 5" fill="none" stroke-width="2"/><circle cx="50" cy="50" r="2.5" fill="#b5e2db" opacity=".45"/></pattern></defs><rect width="600" height="600" fill="url(#ocean)"/>`
+ for(let i=0;i<125;i++){
+  let x=i*173%608,y=(i*i*37+31*i+9)%597
+  s+=`<path d="M${x} ${y}q5 -4 10 0t10 0" stroke="#83dcd8" stroke-width="1.5" fill="none" opacity=".${1+i%2}"/>`
+ }
+ s+='<rect width="600" height="600" fill="url(#grid)"/>'
+ for(const v of l.rocks)s+=island(v)
+ l.goal.forEach((v,i)=>{
+  const [x,y]=point(v)
+  s+=`<g transform="translate(${x} ${y})" fill="${colors[i]}"><circle r="39" fill-opacity=".14" class="beacon"/><circle r="31" fill="#092f3f" stroke="${colors[i]}" stroke-width="3" stroke-dasharray="7 5"/>${marks[i]}<circle id="ring${i}" r="43" fill="none" stroke="${colors[i]}" stroke-width="3" opacity="0"/></g>`
+ })
+
+ const [gx,gy]=point(l.gate),[bx,by]=point(l.key)
+ s+='<g id="gate" transform="translate('+gx+' '+gy+') rotate('+(n===2?0:90)+')"><g class="rails" fill="#432b28" stroke="#e3ba84" stroke-width="3"><rect x="-45" y="-38" width="14" height="76" rx="4"/><rect x="31" y="-38" width="14" height="76" rx="4"/></g><g id="bar"><path d="M-35 -10H35V10H-35Z" fill="#923f3c" stroke="#ffb896" stroke-width="3"/><path d="M-30 9l14 -18m9 18L7 -9M16 9L30 -9" stroke="#ffe0ab" stroke-width="8"/></g><circle class="red" cx="-38" r="6" fill="#ff6858"/><circle class="red" cx="38" r="6" fill="#ff6858"/></g>'
+ s+='<g transform="translate('+bx+' '+by+')"><circle id="halo" r="38" fill="#ffe095" fill-opacity=".17" stroke="#ffe5a7" stroke-width="3" stroke-dasharray="7 6"/><path d="M0 -31L8 -9L28 0L8 8L0 30L-8 8L-28 0L-8 -9Z" fill="#ffdb76" stroke="#fff9cd" stroke-width="3"/></g>'
+ map.innerHTML=s
+ map.querySelectorAll(':scope > path').forEach((e,i)=>{e.classList.add('foam');e.style.animationDelay=-(i%10)*.38+'s'})
+ board.querySelectorAll('.ship').forEach(b=>b.remove())
+ ships=p.slice(0,-1).map((v,i)=>{
+  const b=document.createElement('div');b.className='ship'
+  b.innerHTML=`<svg viewBox="0 0 100 100"><defs><pattern id="stripe${i}" patternUnits="userSpaceOnUse" width="12" height="12" patternTransform="rotate(35)"><rect width="12" height="12" fill="${colors[i]}"/><rect width="4" height="12" fill="#622d49"/></pattern></defs><ellipse cx="50" cy="76" rx="35" ry="7" fill="#9ee5df" opacity=".44"/><path d="M48 14V66" stroke="#372f32" stroke-width="4"/><path d="M49 14l21 6 -21 6Z" fill="${colors[i]}"/><path d="M43 18L14 58H43Z" fill="#fff5d4"/><path d="M53 26L84 58H53Z" fill="${l.reverse===i?'url(#stripe'+i+')':colors[i]}"/><path d="M12 62H88L75 77H26Z" fill="#162733"/><path d="M14 63H86L81 69H20Z" fill="${colors[i]}"/><g transform="translate(49 67) scale(.75)" fill="${colors[i]}"><circle r="15" fill="#102c39"/>${marks[i]}</g></svg>`
+  board.append(b);return b
+ })
+}
+function paint(){
+ const on=!!p.at(-1)
+ $('gate').classList.toggle('on',on)
+ $('halo').setAttribute('opacity',on?'.18':'1')
+ $('badge').textContent=records.filter(Boolean).length+' / 3'
+ $('tip').innerHTML=on?'<strong>Lock open.</strong> Finish with all boats on their matching rings.':'The <strong>striped boat</strong> moves in reverse. Reach the star with it to open the lock.'
+
+ p.slice(0,-1).forEach((v,i)=>{
+  ships[i].style.transform='translate('+v%6*100+'%,'+Math.floor(v/6)*100+'%)'
+  $('ring'+i).setAttribute('opacity',v===l.goal[i]?1:0)
+ })
+ $('moves').textContent=history80.length;$('par').textContent=par;$('best').textContent=records[n]||'–'
+ $('undo').disabled=$('reset').disabled=!history80.length
+}
+function notice(s){$('notice').textContent=s}
+
+function load(i){
+ n=i;l=levels[n];p=l.start.slice();history80=[];par=campaignPar[i]
+ $('leg').textContent='Passage 0'+(n+1)+' / 03'
+ $('port').textContent=ports[n]
+ notice('Swipe or use arrows. Islands stop a boat.')
+ chart();paint()
+}
+function finish(){
+ const count=history80.length
+ records[n]=Math.min(records[n]||Infinity,count)
+ try{localStorage.setItem('lockkeeper-360',JSON.stringify(records))}catch{}
+ paint()
+ const perfect=levels.filter((l,i)=>records[i]&&records[i]===campaignPar[i]).length
+ modal.innerHTML='<small>Mail delivered · '+(n+1)+' / 3</small><h2>'+(n===2?'Daybreak':count===par?'Perfect crossing':'Safe in port')+'</h2><p>'+count+' moves · Par '+par+'<br>'+perfect+(perfect===1?' perfect crossing':' perfect crossings')+' out of 3.</p><button class="gold" id="next">'+(n===2?'View charts':'Next chart →')+'</button><button id="again">Replay</button>'
+ $('next').onclick=()=>{modal.close();if(n===2){load(0);charts()}else load(n+1)}
+ $('again').onclick=()=>{modal.close();load(n)}
+ modal.showModal()
+}
+let docking=false
+function sail(d){
+ if(docking)return
+ if(modal.open)return
+ const q=step(l,p,d)
+ if(q.join()===p.join()){notice('Blocked. Try another direction.');return}
+ p.slice(0,-1).forEach((v,i)=>{
+  if(q[i]===v)return
+  let [x,y]=point(v)
+  const e=document.createElementNS('http://www.w3.org/2000/svg','ellipse')
+  for(const [k,val] of Object.entries({cx:x,cy:y,rx:20,ry:9,fill:'none',stroke:'#baf6f3',class:'wake'}))e.setAttribute(k,val)
+  map.append(e);setTimeout(()=>e.remove(),520)
+ })
+ history80.push(p);p=q;paint()
+ const num=p.slice(0,-1).filter((v,i)=>v===l.goal[i]).length
+ notice(!p.at(-1)?'The striped boat moves opposite your arrow.':!history80.at(-1).at(-1)?'Beacon lit! The gate stays open.':num+' of '+l.goal.length+' docked. Docked boats still move.')
+ if(num===l.goal.length&&p.at(-1)){
+  docking=true
+  document.querySelector('main').inert=true
+  notice('All boats home!')
+  setTimeout(()=>{
+   docking=false
+   document.querySelector('main').inert=false
+   finish()
+  },matchMedia('(prefers-reduced-motion: reduce)').matches?0:430)
+ }
+}
+function charts(){
+ modal.innerHTML='<small>Lockkeeper · Route book</small><h2>Choose a chart</h2><p>★ At par &nbsp; ✓ Delivered</p><div id="ports"></div><button id="close">Back</button>'
+ levels.forEach((level,i)=>{
+  const b=document.createElement('button')
+  b.textContent=(i+1)+(records[i]?(records[i]===campaignPar[i]?' ★':' ✓'):'')
+  b.title=ports[i];b.onclick=()=>{modal.close();load(i)};$('ports').append(b)
+ })
+ $('close').onclick=()=>modal.close();modal.showModal()
+}
+
+let startTouch
+board.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;board.setPointerCapture(e.pointerId);startTouch=[e.clientX,e.clientY]})
+board.addEventListener('pointercancel',()=>startTouch=null)
+board.addEventListener('pointerup',e=>{
+ if(!startTouch||!e.isPrimary)return
+ const dx=e.clientX-startTouch[0],dy=e.clientY-startTouch[1];startTouch=null
+ if(Math.max(Math.abs(dx),Math.abs(dy))>=22)sail(Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0))
+})
+$('list').onclick=charts
+$('reset').onclick=()=>load(n)
+$('undo').onclick=()=>{if(history80.length){p=history80.pop();paint();notice('Last tide undone.')}}
+$('hint').onclick=()=>{const path=solve(l,p);if(path==='')return notice('All boats home!');notice(path?'Try '+arrows[+path[0]]+' now. Shortest route from here is '+path.length+(path.length===1?' move.':' moves.'):'Undo a move or reset this chart.')}
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>sail(+b.dataset.d))
+document.addEventListener('keydown',e=>{
+ if(docking||modal.open||e.ctrlKey||e.altKey||e.metaKey)return
+ const k=e.key.toLowerCase(),d=['arrowup','arrowright','arrowdown','arrowleft','w','d','s','a'].indexOf(k)
+ if(d>=0){e.preventDefault();if(!e.repeat)sail(d%4)}
+ else if(['z','r','h'].includes(k))$({z:'undo',r:'reset',h:'hint'}[k]).click()
+})
+modal.addEventListener('cancel',e=>{if($('next'))e.preventDefault()})
+load(0)
+
+</script></html>
+
