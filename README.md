@@ -4,6 +4,10 @@
 
 One move steers every mail boat. Bring them all to their matching docks on the same turn. When one boat arrives too early, try using the shore to hold it in place while the others catch up.
 
+## For players
+
+[Get Night Mail for offline play](https://macouinea.gumroad.com/l/tidal-post) · CHF 4 once, shown in your checkout currency. Includes all 18 charts and a rotating cycle of 366 daily puzzles. Extract the ZIP and open the HTML file in a desktop browser. Personal use only. Scores stay local and do not transfer from this preview.
+
 ## For puzzle editors and game portals
 
 The five charts above let you test the controls and difficulty before requesting a quote. The full edition adds a daily puzzle that gives readers a reason to come back tomorrow.
