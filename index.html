@@ -36,7 +36,38 @@ dialog::backdrop{background:#04121dbd;backdrop-filter:blur(5px)}dialog p{margin:
  #board{grid-row:4;width:min(100%,46svh);justify-self:center;margin:6px auto}
  #helm{gap:14px}#pad button{width:clamp(44px,12vw,56px)}#tools{justify-content:space-between}#tools button{min-height:44px;padding:.4em .8em;flex:1}
 }
-@media(max-height:530px) and (orientation:landscape){body{overflow:auto}main{height:auto;min-height:100svh;padding:12px;grid-template-columns:45% 46%;gap:6%}section{gap:7px}#pad button{width:38px}#tools button{padding:6px}#stats{padding:2px 0}#board{width:min(100%,85vh)}}</style>
+@media(max-height:530px) and (orientation:landscape){body{overflow:auto}main{height:auto;min-height:100svh;padding:12px;grid-template-columns:45% 46%;gap:6%}section{gap:7px}#pad button{width:38px}#tools button{padding:6px}#stats{padding:2px 0}#board{width:min(100%,85vh)}}
+#ports{grid-template-columns:repeat(5,minmax(44px,1fr));gap:4px;margin:12px 0}
+#ports button{min-height:44px;padding:0}
+dialog{width:min(94vw,420px);max-width:94vw;max-height:96svh}
+button{touch-action:manipulation}
+@media(max-width:820px) and (orientation:portrait){
+body{overflow:auto}
+main{height:auto;min-height:100svh;grid-template-columns:100%;align-content:center;gap:6px;padding:8px 12px;width:min(100%,550px);margin:auto}
+section{display:contents}section>div:first-child{display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse}
+#top{width:auto}#top svg,#top small:first-of-type{display:none}
+h1{font-size:28px}h2{font-size:20px;display:inline;margin-left:9px}#tip{min-height:2.8em;line-height:1.35;margin-top:3px}
+small{letter-spacing:.12em}
+#stats{padding:4px 0;justify-content:space-between;gap:3px}#stats b{display:inline;margin-left:6px;font-size:17px}
+#board{grid-row:4;width:min(97%,max(205px,calc(100svh - 330px)));justify-self:center;margin:3px auto}
+#helm{gap:10px}#helm p{font-size:13px;min-height:0}#pad button{width:clamp(44px,12vw,56px)}
+#tools{gap:5px}#tools button{min-height:44px;padding:.4em .3em;flex:1}
+}
+@media(max-width:360px) and (orientation:portrait){main{gap:4px;padding:6px 10px}#tip{font-size:13px}#board{width:min(97%,max(201px,calc(100svh - 305px)))}}
+@media(max-height:620px) and (orientation:landscape){
+body{overflow:auto}main{height:auto;min-height:100svh;padding:6px 10px;grid-template-columns:minmax(258px,46%) 1fr;gap:12px}
+section{gap:5px}section>div:first-child{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center}
+#top{width:auto}#top svg,#top small:first-of-type{display:none}h1{font-size:23px}h2{display:inline;margin-left:8px;font-size:18px}
+#tip{font-size:13px;min-height:2.7em;line-height:1.32}#stats{padding:3px 0;justify-content:space-between;gap:3px}#stats b{display:inline;font-size:16px;margin-left:5px}
+#helm{gap:8px}#helm p{min-height:0;font-size:12px}#pad button{width:44px}#tools{width:100%;gap:5px}#tools button{flex:1;padding:3px;min-height:44px}
+#board{width:min(100%,calc(100svh - 32px));justify-self:center}
+dialog{padding:12px 18px}dialog p,dialog p.edition{margin:5px 0}dialog .editionLink{margin:0}#ports{margin:6px 0}
+}
+
+dialog h2{display:block;margin:4px 0 0;font-size:24px}
+dialog p.edition{border-top:1px solid #82bdbe40;padding-top:10px}
+@media(max-height:400px) and (orientation:landscape){dialog h2{display:inline;font-size:19px;margin-left:9px}dialog p.edition{padding-top:5px}}
+</style>
 <main><section><div><div id="top"><svg viewBox="0 0 50 24" fill="none" stroke="#99ccc2" stroke-width="1.7"><path d="M1 7q6-6 12 0t12 0t12 0t12 0M1 14q6-6 12 0t12 0t12 0t12 0M1 21q6-6 12 0t12 0t12 0t12 0"/></svg><small>Night mail</small><small style="margin-left:auto;color:#ffd18c">Five charts</small></div><h1>Tidal <span>Post</span></h1></div>
 <div><small id="leg"></small><h2 id="port"></h2><p id="tip"></p></div>
 <div id="stats"><div><small>Moves</small><b id="moves"></b></div><div><small>Par</small><b id="par"></b></div><div><small>Best</small><b id="best"></b></div></div>
@@ -121,21 +152,24 @@ function load(i){
  $('leg').textContent='Chart '+String(n+1).padStart(2,'0')+' / 5'
  $('port').textContent=ports[n]
  $('tip').innerHTML=l.reverse<0?'One tide moves every boat. Reach all matching rings <strong>at the same time.</strong>':'Match every boat to its ring. The <strong>striped sail</strong> moves against the tide.'
- notice('Use the arrows or WASD. Islands stop a boat.')
+ notice('Tap arrows or use WASD. Islands stop a boat.')
  chart();paint()
 }
+const editionInfo='<p class="edition">Night Mail for desktop<br>18 charts · 366 daily puzzles · Offline</p><a class="editionLink" href="https://macouinea.gumroad.com/l/tidal-post" target="_blank" rel="noopener noreferrer">View on Gumroad · CHF 4 ↗</a>'
 function finish(){
  const count=history80.length
  records[n]=Math.min(records[n]||Infinity,count)
  try{localStorage.setItem('tidal-five-v1',JSON.stringify(records))}catch{}
  paint()
  const perfect=levels.filter((l,i)=>records[i]&&records[i]===campaignPar[i]).length
- modal.innerHTML='<small>Mail delivered · '+(n+1)+' / 5</small><h2>'+(n===4?'Daybreak':count===par?'Perfect crossing':'Safe in port')+'</h2><p>'+count+' moves · Par '+par+'<br>'+perfect+(perfect===1?' perfect crossing':' perfect crossings')+' out of 5.</p>'+(n===4?'<p class="edition">Night Mail for desktop<br>18 charts · Daily Tide · Offline</p><a class="editionLink" href="https://macouinea.gumroad.com/l/tidal-post" target="_blank" rel="noopener noreferrer">View on Gumroad · CHF 4 ↗</a>':'')+'<button class="gold" id="next">'+(n===4?'View charts':'Next chart →')+'</button><button id="again">Replay</button>'
- $('next').onclick=()=>{modal.close();if(n===4)charts();else load(n+1)}
+ modal.innerHTML='<small>Mail delivered · '+(n+1)+' / 5</small><h2>'+(n===4?'Daybreak':count===par?'Perfect crossing':'Safe in port')+'</h2><p>'+count+' moves · Par '+par+'<br>'+perfect+(perfect===1?' perfect crossing':' perfect crossings')+' out of 5.</p>'+(n===4?editionInfo:'')+'<button class="gold" id="next">'+(n===4?'View charts':'Next chart →')+'</button><button id="again">Replay</button>'
+ $('next').onclick=()=>{modal.close();if(n===4){load(0);charts()}else load(n+1)}
  $('again').onclick=()=>{modal.close();load(n)}
  modal.showModal()
 }
+let docking=false
 function sail(d){
+ if(docking)return
  if(modal.open)return
  const q=step(l,p,d)
  if(q.join()===p.join()){notice('Blocked. Try another direction.');return}
@@ -149,10 +183,19 @@ function sail(d){
  history80.push(p);p=q;paint()
  const num=p.filter((v,i)=>v===l.goal[i]).length
  notice(num+' of '+p.length+' boats in port. '+(num?'Docked boats still move.':'Z to undo. H for a hint.'))
- if(num===p.length)finish()
+ if(num===p.length){
+  docking=true
+  document.querySelector('main').inert=true
+  notice('All boats home!')
+  setTimeout(()=>{
+   docking=false
+   document.querySelector('main').inert=false
+   finish()
+  },matchMedia('(prefers-reduced-motion: reduce)').matches?0:430)
+ }
 }
 function charts(){
- modal.innerHTML='<small>Night mail · Route book</small><h2>Choose a chart</h2><p>★ At par &nbsp; ✓ Delivered</p><div id="ports"></div><button id="close">Back</button>'
+ modal.innerHTML='<small>Night mail · Route book</small><h2>Choose a chart</h2><p>★ At par &nbsp; ✓ Delivered</p><div id="ports"></div>'+editionInfo+'<button id="close">Back</button>'
  levels.forEach((level,i)=>{
   const b=document.createElement('button')
   b.textContent=(i+1)+(records[i]?(records[i]===campaignPar[i]?' ★':' ✓'):'')
@@ -167,7 +210,7 @@ $('undo').onclick=()=>{if(history80.length){p=history80.pop();paint();notice('La
 $('hint').onclick=()=>{const path=solve(l,p);notice(path?'Try '+arrows[+path[0]]+' now. Shortest route from here is '+path.length+(path.length===1?' move.':' moves.'):'Undo a move or reset this chart.')}
 document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>sail(+b.dataset.d))
 document.addEventListener('keydown',e=>{
- if(modal.open||e.ctrlKey||e.altKey||e.metaKey)return
+ if(docking||modal.open||e.ctrlKey||e.altKey||e.metaKey)return
  const k=e.key.toLowerCase(),d=['arrowup','arrowright','arrowdown','arrowleft','w','d','s','a'].indexOf(k)
  if(d>=0){e.preventDefault();if(!e.repeat)sail(d%4)}
  else if(['z','r','h'].includes(k))$({z:'undo',r:'reset',h:'hint'}[k]).click()
